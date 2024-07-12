@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd
+    http://www.w3.org/1999/xhtml http://www.w3.org/2002/08/xhtml/xhtml1-strict.xsd"
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+
+<url>
+  <loc>http://url/en/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/en/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>1.00</priority>
+</url>
+<url>
+  <loc>http://url/fr/</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>1.00</priority>
+</url>
+<url>
+  <loc>http://url/en/apidoc</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/en/apidoc"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>http://url/blog/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>http://url/fr/Home</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/Home"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>http://url/en/Home</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/en/Home"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>http://url/en/portal/login</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/en/portal/login"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>http://url/en/portal/contact</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/en/portal/contact"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/terms-of-service/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/terms-of-service/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>http://url/fr/apidoc</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/apidoc"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/2023/06/03/hello-world/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="ttp://url/blog/index.php/2023/06/03/hello-world/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/category/general/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/category/general/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/tag/bio-pages/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/tag/bio-pages/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/tag/bio-website-templates/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/tag/bio-website-templates/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/tag/online-bio-creator/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/tag/online-bio-creator/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/tag/shareable-links/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/tag/shareable-links/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/tag/url-redirection/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/tag/url-redirection/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/tag/url-shortener/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/tag/url-shortener/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/fr/portal/login</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/portal/login"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/fr/portal/contact</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/portal/contact"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/en/portal/register</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/en/portal/register"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>http://url/blog/index.php/author/bauguelson_kanod88w/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/blog/index.php/author/bauguelson_kanod88w/"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>http://url/fr/portal/panel/terms</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/portal/panel/terms"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>http://url/fr/portal/register</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/portal/register"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>http://url/en/portal/terms</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/en/portal/terms"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>http://url/en/portal/privacy</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="http://url/en/portal/privacy"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>http://url/fr/portal/terms</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/portal/terms"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.41</priority>
+</url>
+<url>
+  <loc>http://url/fr/portal/privacy</loc>
+  <xhtml:link rel="alternate" hreflang="fr" href="http://url/fr/portal/privacy"/>
+  <lastmod>2023-06-04T00:35:32+00:00</lastmod>
+  <priority>0.41</priority>
+</url>
+
+</urlset>
