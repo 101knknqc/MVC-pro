@@ -14,7 +14,7 @@ class ControllerCatalogue extends Controller {
             return;
         }
         if($action==='watch' && isset($url[2]) && ctype_digit((string)$url[2])) {
-            if(empty($_SESSION['user'])){header('Location: /fr/Auth/login');exit;}
+            if(empty($_SESSION['user'])){header('Location: '.BASE_URL.'/fr/Auth/login');exit;}
             $episode=$catalogue->episode((int)$url[2]);
             if(!$episode){http_response_code(404);(new View('Error'))->generate(['errorMsg'=>'Cet épisode est introuvable.']);}
             (new View('Player'))->generate(['episode'=>$episode,'csrfToken'=>$this->token()],true,$episode['series_title'].' — '.$episode['title']);
