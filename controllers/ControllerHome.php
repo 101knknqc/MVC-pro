@@ -1,15 +1,24 @@
 <?php
-    require_once("views/View.php");
-    class ControllerHome extends Controller {
+require_once __DIR__ . '/Controller.php';
+require_once __DIR__ . '/../models/Catalogue.php';
 
-        public function __construct(array $url) {
-            $view = new View("Home");
-            $sm = new ShortlinksManager();
-            $view->generate([
-                "stats" => [
-                    "shortened_urls" => $sm->countShortlinks(),
-                    "clicks_served" => $sm->sumHits(),
-                ]
-            ]);
+class ControllerHome extends Controller
+{
+    public function __construct(array $url)
+    {
+        $items = [];
+        $databaseAvailable = false;
+        try {
+            $items = (new Catalogue())->latest(12);
+            $databaseAvailable = true;
+        } catch (Throwable $e) {
+            // L'accueil reste consultable avant l'import du schéma SQL.
         }
+
+        $view = new View('Home');
+        $view->generate([
+            'items' => $items,
+            'databaseAvailable' => $databaseAvailable
+        ], true, 'Accueil');
     }
+}
