@@ -9,4 +9,4 @@ $CINEGO_DB_PASS = '';
 // Identifiant public du lecteur HeiwaStream.
 $CINEGO_HEIWA_SITE_ID = 'pk_16Jed67W5etRWndH';
 // Clé secrète hs_... : à garder uniquement dans config.local.php, jamais dans GitHub ou le navigateur.
-$CINEGO_HEIWA_API_KEY = 'hs_ta_cle_secrete';
+$CINEGO_HEIWA_API_KEY = ''; // Colle ta vraie clé hs_... uniquement dans config.local.php
