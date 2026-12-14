@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS titles (
   type ENUM('movie','series') NOT NULL,
   tmdb_id BIGINT UNSIGNED NULL,
   heiwa_metadata LONGTEXT NULL,
+  heiwa_last_seen_at DATETIME NULL,
   synopsis TEXT NULL,
   poster VARCHAR(500) NULL,
   backdrop VARCHAR(500) NULL,
