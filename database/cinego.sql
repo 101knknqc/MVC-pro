@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS titles (
   title VARCHAR(190) NOT NULL,
   slug VARCHAR(210) NOT NULL UNIQUE,
   type ENUM('movie','series') NOT NULL,
+  tmdb_id BIGINT UNSIGNED NULL,
   synopsis TEXT NULL,
   poster VARCHAR(500) NULL,
   backdrop VARCHAR(500) NULL,
@@ -27,7 +28,8 @@ CREATE TABLE IF NOT EXISTS titles (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_titles_status_created (status, created_at),
-  INDEX idx_titles_type (type)
+  INDEX idx_titles_type (type),
+  INDEX idx_titles_tmdb_id (tmdb_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS seasons (
