@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS titles (
   synopsis TEXT NULL,
   poster VARCHAR(500) NULL,
   backdrop VARCHAR(500) NULL,
+  stream_url TEXT NULL,
   release_year SMALLINT UNSIGNED NULL,
   status ENUM('draft','published','archived') NOT NULL DEFAULT 'draft',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
