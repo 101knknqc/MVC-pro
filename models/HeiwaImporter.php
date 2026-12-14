@@ -79,7 +79,7 @@ final class HeiwaImporter
         $count = 0;
         $find = $this->db->prepare('SELECT id FROM titles WHERE tmdb_id=:tmdb LIMIT 1');
         $insert = $this->db->prepare('INSERT INTO titles(title,slug,type,tmdb_id,synopsis,poster,backdrop,release_year,status,heiwa_metadata,heiwa_last_seen_at) VALUES(:title,:slug,:type,:tmdb,:synopsis,:poster,:backdrop,:year,"published",:metadata,:seen)');
-        $update = $this->db->prepare('UPDATE titles SET title=:title,type=:type,synopsis=:synopsis,poster=:poster,backdrop=:backdrop,release_year=:year,heiwa_metadata=:metadata,heiwa_last_seen_at=:seen WHERE id=:id');
+        $update = $this->db->prepare('UPDATE titles SET title=:title,type=:type,synopsis=COALESCE(:synopsis,synopsis),poster=:poster,backdrop=:backdrop,release_year=:year,heiwa_metadata=:metadata,heiwa_last_seen_at=:seen WHERE id=:id');
         foreach ($rows as $row) {
             $tmdb = (int)($row['tmdb'] ?? $row['ids']['tmdb'] ?? 0);
             if ($tmdb < 1) continue;
@@ -92,7 +92,7 @@ final class HeiwaImporter
             $metadata = json_encode($row, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
             $values = ['title'=>$title,'type'=>$type,'tmdb'=>$tmdb,'synopsis'=>null,'poster'=>$this->image(isset($row['poster'])?(string)$row['poster']:null),'backdrop'=>$this->image(isset($row['backdrop'])?(string)$row['backdrop']:null),'year'=>$year > 0 ? $year : null,'metadata'=>$metadata,'seen'=>$syncStarted];
             $find->execute(['tmdb'=>$tmdb]); $id=$find->fetchColumn();
-            if ($id) { $values['id']=(int)$id; $update->execute($values); }
+            if ($id) { $updateValues=$values; unset($updateValues['tmdb']); $updateValues['id']=(int)$id; $update->execute($updateValues); }
             else { $values['slug']=$this->slug($title,$tmdb); $insert->execute($values); }
             $count++;
         }
