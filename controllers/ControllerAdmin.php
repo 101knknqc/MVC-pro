@@ -14,7 +14,7 @@ class ControllerAdmin extends Controller {
     if($action==='request-status'){$catalogue->updateRequest((int)$_POST['id'],(string)$_POST['status']);header('Location: '.BASE_URL.'/fr/Admin/requests');exit;}
     if($action==='report-status'){$catalogue->updateReport((int)$_POST['id'],(string)$_POST['status']);header('Location: '.BASE_URL.'/fr/Admin/reports');exit;}
     if($action==='add-episode'){$catalogue->addEpisode((int)$_POST['title_id'],(int)$_POST['season_number'],(int)$_POST['episode_number'],trim((string)$_POST['episode_title']),'' ,trim((string)($_POST['synopsis']??'')));header('Location: '.BASE_URL.'/fr/Admin/titles?edit='.(int)$_POST['title_id'].'&episode=1');exit;}
-   }catch(Throwable $e){$error=$e instanceof DomainException?$e->getMessage():'Une erreur est survenue. Vérifie les champs et la base de données.';}
+   }catch(Throwable $e){$error=$e instanceof DomainException?$e->getMessage():$e->getMessage();if($action==='import-catalogue')$action='titles';}
   }
   $data=['action'=>$action,'stats'=>$catalogue->adminStats(),'titles'=>$catalogue->adminTitles(),'users'=>[],'requests'=>[],'reports'=>[],'editTitle'=>null,'error'=>$error,'csrfToken'=>$this->token(),'importResult'=>isset($_GET['imported'])?['titles'=>(int)($_GET['titles']??0),'episodes'=>(int)($_GET['episodes']??0),'titles_unchanged'=>(bool)($_GET['titles_unchanged']??false),'episodes_unchanged'=>(bool)($_GET['episodes_unchanged']??false)]:null];
   if($action==='users')$data['users']=$catalogue->adminUsers();if($action==='requests')$data['requests']=$catalogue->adminRequests();if($action==='reports')$data['reports']=$catalogue->adminReports();
