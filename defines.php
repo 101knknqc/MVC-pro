@@ -15,6 +15,7 @@ define('DB_NAME',getenv('CINEGO_DB_NAME') ?: ($CINEGO_DB_NAME ?? 'cinego'));
 define('DB_USER',getenv('CINEGO_DB_USER') ?: ($CINEGO_DB_USER ?? 'root'));
 define('DB_PASS',getenv('CINEGO_DB_PASS') ?: ($CINEGO_DB_PASS ?? ''));
 define('HEIWA_SITE_ID', getenv('CINEGO_HEIWA_SITE_ID') ?: ($CINEGO_HEIWA_SITE_ID ?? ''));
+define('HEIWA_API_KEY', getenv('CINEGO_HEIWA_API_KEY') ?: ($CINEGO_HEIWA_API_KEY ?? ''));
 define('PATH_CONTROLLERS',__DIR__.'/controllers');
 define('PATH_ADMINCONTROLLERS',__DIR__.'/controllers/admin');
 define('PATH_VIEWS',__DIR__.'/views');
