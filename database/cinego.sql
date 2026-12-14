@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS titles (
   slug VARCHAR(210) NOT NULL UNIQUE,
   type ENUM('movie','series') NOT NULL,
   tmdb_id BIGINT UNSIGNED NULL,
+  heiwa_metadata LONGTEXT NULL,
   synopsis TEXT NULL,
   poster VARCHAR(500) NULL,
   backdrop VARCHAR(500) NULL,
@@ -48,6 +49,7 @@ CREATE TABLE IF NOT EXISTS episodes (
   title VARCHAR(190) NOT NULL,
   synopsis TEXT NULL,
   duration_seconds INT UNSIGNED NULL,
+  heiwa_metadata LONGTEXT NULL,
   stream_url TEXT NULL,
   UNIQUE KEY uq_episode (season_id, episode_number),
   CONSTRAINT fk_episodes_season FOREIGN KEY (season_id) REFERENCES seasons(id) ON DELETE CASCADE
@@ -113,4 +115,10 @@ CREATE TABLE IF NOT EXISTS reports (
   CONSTRAINT fk_reports_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_reports_title FOREIGN KEY (title_id) REFERENCES titles(id) ON DELETE SET NULL,
   CONSTRAINT fk_reports_episode FOREIGN KEY (episode_id) REFERENCES episodes(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS heiwa_sync_state (
+  sync_key VARCHAR(40) NOT NULL PRIMARY KEY,
+  etag VARCHAR(255) NULL,
+  updated_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
