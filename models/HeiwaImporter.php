@@ -74,12 +74,12 @@ final class HeiwaImporter
         return ($base !== '' ? $base : 'titre') . '-' . $tmdb;
     }
 
-    private function importTitles(array $rows): int
+    private function importTitles(array $rows, string $syncStarted): int
     {
         $count = 0;
         $find = $this->db->prepare('SELECT id FROM titles WHERE tmdb_id=:tmdb LIMIT 1');
-        $insert = $this->db->prepare('INSERT INTO titles(title,slug,type,tmdb_id,synopsis,poster,backdrop,release_year,status,heiwa_metadata) VALUES(:title,:slug,:type,:tmdb,:synopsis,:poster,:backdrop,:year,"published",:metadata)');
-        $update = $this->db->prepare('UPDATE titles SET title=:title,type=:type,synopsis=:synopsis,poster=:poster,backdrop=:backdrop,release_year=:year,heiwa_metadata=:metadata WHERE id=:id');
+        $insert = $this->db->prepare('INSERT INTO titles(title,slug,type,tmdb_id,synopsis,poster,backdrop,release_year,status,heiwa_metadata,heiwa_last_seen_at) VALUES(:title,:slug,:type,:tmdb,:synopsis,:poster,:backdrop,:year,"published",:metadata,:seen)');
+        $update = $this->db->prepare('UPDATE titles SET title=:title,type=:type,synopsis=:synopsis,poster=:poster,backdrop=:backdrop,release_year=:year,heiwa_metadata=:metadata,heiwa_last_seen_at=:seen WHERE id=:id');
         foreach ($rows as $row) {
             $tmdb = (int)($row['tmdb'] ?? $row['ids']['tmdb'] ?? 0);
             if ($tmdb < 1) continue;
@@ -90,7 +90,7 @@ final class HeiwaImporter
             $date = (string)($row['release_date'] ?? '');
             $year = (int)($row['year'] ?? (strlen($date) >= 4 ? substr($date,0,4) : 0));
             $metadata = json_encode($row, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
-            $values = ['title'=>$title,'type'=>$type,'tmdb'=>$tmdb,'synopsis'=>null,'poster'=>$this->image(isset($row['poster'])?(string)$row['poster']:null),'backdrop'=>$this->image(isset($row['backdrop'])?(string)$row['backdrop']:null),'year'=>$year > 0 ? $year : null,'metadata'=>$metadata];
+            $values = ['title'=>$title,'type'=>$type,'tmdb'=>$tmdb,'synopsis'=>null,'poster'=>$this->image(isset($row['poster'])?(string)$row['poster']:null),'backdrop'=>$this->image(isset($row['backdrop'])?(string)$row['backdrop']:null),'year'=>$year > 0 ? $year : null,'metadata'=>$metadata,'seen'=>$syncStarted];
             $find->execute(['tmdb'=>$tmdb]); $id=$find->fetchColumn();
             if ($id) { $values['id']=(int)$id; $update->execute($values); }
             else { $values['slug']=$this->slug($title,$tmdb); $insert->execute($values); }
@@ -132,11 +132,15 @@ final class HeiwaImporter
 
     public function importAll(): array
     {
+        @set_time_limit(0);
+        @ini_set('memory_limit','768M');
         $this->db->beginTransaction();
         try {
             $titles=$this->fetch('/export/titles','titles');
             $episodes=$this->fetch('/export/episodes','episodes');
-            $titleCount=$titles ? $this->importTitles($titles['results']) : 0;
+            $syncStarted=date('Y-m-d H:i:s');
+            $titleCount=$titles ? $this->importTitles($titles['results'],$syncStarted) : 0;
+            if($titles && count($titles['results'])>0){$prune=$this->db->prepare("UPDATE titles SET status='archived' WHERE heiwa_metadata IS NOT NULL AND (heiwa_last_seen_at IS NULL OR heiwa_last_seen_at < :started)");$prune->execute(['started'=>$syncStarted]);}
             $episodeCount=$episodes ? $this->importEpisodes($episodes['results']) : 0;
             $this->db->commit();
             return ['titles'=>$titleCount,'episodes'=>$episodeCount,'titles_unchanged'=>$titles===null,'episodes_unchanged'=>$episodes===null];
