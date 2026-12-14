@@ -8,9 +8,9 @@ Extrais le contenu dans `C:\\wamp64\\www\\cin-go`.
 ## 2. Configuration MySQL
 La base `cinego` existe déjà si tu as suivi les premières étapes. Vérifie qu'elle utilise `utf8mb4_unicode_ci`.
 
-Si tu as déjà importé `database/cinego.sql`, exécute **une seule fois** le fichier `database/migrations/002_catalogue_stream.sql` dans phpMyAdmin. Cette migration ajoute l'URL du lecteur pour les films.
+Si tu as déjà installé CinéGo, exécute **une seule fois** `database/migrations/003_heiwastream_tmdb.sql` dans phpMyAdmin. Cette migration ajoute l'identifiant TMDB nécessaire au lecteur HeiwaStream.
 
-Pour une nouvelle installation, importe plutôt `database/cinego.sql` à jour; la colonne `stream_url` est déjà incluse.
+Pour une nouvelle installation, importe `database/cinego.sql` à jour : la colonne `tmdb_id` est déjà incluse.
 
 ## 3. Configuration PHP
 À la racine du projet, crée `config.local.php` (ce fichier n'est pas envoyé sur GitHub) :
@@ -21,6 +21,10 @@ $CINEGO_DB_HOST = '127.0.0.1';
 $CINEGO_DB_NAME = 'cinego';
 $CINEGO_DB_USER = 'root';
 $CINEGO_DB_PASS = '';
+$CINEGO_HEIWA_SITE_ID = 'pk_16Jed67W5etRWndH';
+// La clé secrète hs_... n'est pas nécessaire pour afficher le lecteur iframe.
+// Si tu utilises plus tard les routes API serveur, conserve-la uniquement ici.
+$CINEGO_HEIWA_API_KEY = '';
 ```
 
 Adapte le nom d'utilisateur et le mot de passe MySQL si nécessaire.
@@ -43,6 +47,7 @@ Déconnecte-toi puis reconnecte-toi. Le lien **Administration** apparaîtra dans
 
 ## Notes
 - Les affiches et arrière-plans sont des URL que tu ajoutes dans l'administration. Le téléversement local d'images sera une étape distincte.
-- Les liens vidéo doivent pointer vers des médias que tu es autorisé à diffuser et compatibles avec le lecteur du navigateur.
-- Aucun service TMDB n'est requis.
+- Pour chaque film ou série, renseigne son identifiant TMDB dans l'administration. Pour chaque épisode, renseigne son numéro de saison et d'épisode : CinéGo construit automatiquement l'iframe HeiwaStream.
+- L'identifiant `pk_...` est public et sert au lecteur. La clé secrète `hs_...` ne doit jamais être placée dans le HTML, les vues PHP ou GitHub; le lecteur intégré par iframe n'en a pas besoin.
+- Aucun appel à l'API TMDB n'est effectué : seul l'identifiant numérique est utilisé.
 - Avant un déploiement public, configure un utilisateur MySQL dédié avec privilèges minimaux, HTTPS, sauvegardes et une politique de confidentialité. Les comptes membres ne doivent jamais avoir accès aux pages d'administration.
