@@ -40,7 +40,7 @@ final class Catalogue
     }
 
     public function episode(int $id): ?array {
-        $stmt = Database::connection()->prepare('SELECT e.*,s.season_number,t.id AS title_id,t.title AS series_title,t.slug FROM episodes e JOIN seasons s ON s.id=e.season_id JOIN titles t ON t.id=s.title_id WHERE e.id=:id AND t.status="published" LIMIT 1');
+        $stmt = Database::connection()->prepare('SELECT e.*,s.season_number,t.id AS title_id,t.tmdb_id,t.title AS series_title,t.slug FROM episodes e JOIN seasons s ON s.id=e.season_id JOIN titles t ON t.id=s.title_id WHERE e.id=:id AND t.status="published" LIMIT 1');
         $stmt->execute(['id'=>$id]); return $stmt->fetch() ?: null;
     }
 
@@ -85,9 +85,9 @@ final class Catalogue
         $slug=preg_replace('/[^a-z0-9-]/','',strtolower($slug)); if ($slug==='') throw new DomainException('Le slug est invalide.');
         $data['type']=in_array($data['type']??'', ['movie','series'],true)?$data['type']:'movie';
         $data['status']=in_array($data['status']??'', ['draft','published','archived'],true)?$data['status']:'draft';
-        $values=['title'=>$title,'slug'=>$slug,'type'=>$data['type'],'synopsis'=>trim((string)($data['synopsis']??'')),'poster'=>trim((string)($data['poster']??'')),'backdrop'=>trim((string)($data['backdrop']??'')),'release_year'=>!empty($data['release_year'])?(int)$data['release_year']:null,'status'=>$data['status'],'stream_url'=>trim((string)($data['stream_url']??''))];
-        if ($id>0) { $values['id']=$id; $s=$db->prepare('UPDATE titles SET title=:title,slug=:slug,type=:type,synopsis=:synopsis,poster=:poster,backdrop=:backdrop,release_year=:release_year,status=:status,stream_url=:stream_url WHERE id=:id'); $s->execute($values); return $id; }
-        $s=$db->prepare('INSERT INTO titles(title,slug,type,synopsis,poster,backdrop,release_year,status,stream_url) VALUES(:title,:slug,:type,:synopsis,:poster,:backdrop,:release_year,:status,:stream_url)'); $s->execute($values); return (int)$db->lastInsertId();
+        $values=['title'=>$title,'slug'=>$slug,'type'=>$data['type'],'synopsis'=>trim((string)($data['synopsis']??'')),'poster'=>trim((string)($data['poster']??'')),'backdrop'=>trim((string)($data['backdrop']??'')),'release_year'=>!empty($data['release_year'])?(int)$data['release_year']:null,'status'=>$data['status'],'tmdb_id'=>!empty($data['tmdb_id'])?max(0,(int)$data['tmdb_id']):null,'stream_url'=>trim((string)($data['stream_url']??''))];
+        if ($id>0) { $values['id']=$id; $s=$db->prepare('UPDATE titles SET title=:title,slug=:slug,type=:type,synopsis=:synopsis,poster=:poster,backdrop=:backdrop,release_year=:release_year,status=:status,tmdb_id=:tmdb_id,stream_url=:stream_url WHERE id=:id'); $s->execute($values); return $id; }
+        $s=$db->prepare('INSERT INTO titles(title,slug,type,synopsis,poster,backdrop,release_year,status,tmdb_id,stream_url) VALUES(:title,:slug,:type,:synopsis,:poster,:backdrop,:release_year,:status,:tmdb_id,:stream_url)'); $s->execute($values); return (int)$db->lastInsertId();
     }
     public function deleteTitle(int $id): void { $s=Database::connection()->prepare('DELETE FROM titles WHERE id=:id'); $s->execute(['id'=>$id]); }
     public function adminUsers(): array { return Database::connection()->query('SELECT id,username,email,role,created_at FROM users ORDER BY created_at DESC')->fetchAll(); }
