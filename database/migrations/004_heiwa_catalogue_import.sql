@@ -1,5 +1,6 @@
 -- CinéGo / HeiwaStream : stockage des métadonnées et des ETags d'export.
 ALTER TABLE titles ADD COLUMN heiwa_metadata LONGTEXT NULL;
+ALTER TABLE titles ADD COLUMN heiwa_last_seen_at DATETIME NULL;
 ALTER TABLE episodes ADD COLUMN heiwa_metadata LONGTEXT NULL;
 
 CREATE TABLE IF NOT EXISTS heiwa_sync_state (
