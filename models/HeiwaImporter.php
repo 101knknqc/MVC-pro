@@ -79,7 +79,7 @@ final class HeiwaImporter
         $count = 0;
         $find = $this->db->prepare('SELECT id FROM titles WHERE tmdb_id=:tmdb LIMIT 1');
         $insert = $this->db->prepare('INSERT INTO titles(title,slug,type,tmdb_id,synopsis,poster,backdrop,release_year,status,heiwa_metadata,heiwa_last_seen_at) VALUES(:title,:slug,:type,:tmdb,:synopsis,:poster,:backdrop,:year,"published",:metadata,:seen)');
-        $update = $this->db->prepare('UPDATE titles SET title=:title,type=:type,synopsis=COALESCE(:synopsis,synopsis),poster=:poster,backdrop=:backdrop,release_year=:year,heiwa_metadata=:metadata,heiwa_last_seen_at=:seen WHERE id=:id');
+        $update = $this->db->prepare('UPDATE titles SET title=:title,type=:type,status='published',synopsis=COALESCE(:synopsis,synopsis),poster=:poster,backdrop=:backdrop,release_year=:year,heiwa_metadata=:metadata,heiwa_last_seen_at=:seen WHERE id=:id');
         foreach ($rows as $row) {
             $tmdb = (int)($row['tmdb'] ?? $row['ids']['tmdb'] ?? 0);
             if ($tmdb < 1) continue;
